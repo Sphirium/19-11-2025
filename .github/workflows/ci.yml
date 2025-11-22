@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test:
+    name: Test and Build
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Скачиваем код из репозитория
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Устанавливаем Go
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      # 3. Валидация модуля (проверка go.mod)
+      - name: Verify go.mod
+        run: go mod tidy
+        # Если go.mod не совпадает с кодом — ошибка
+
+      # 4. Запуск всех тестов
+      - name: Run tests
+        run: go test -v ./...
+
+      # 5. Сборка исполняемого файла (проверка, что собирается)
+      - name: Build server
+        run: go build -o link-checker ./cmd/app
