@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт о статусах ссылок</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --success: #48bb78;
+            --error: #e53e3e;
+            --light: #f7f9fc;
+            --dark: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: var(--dark);
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        td {
+            font-size: 15px;
+        }
+
+        .status-available {
+            color: var(--success);
+            font-weight: 600;
+            background-color: rgba(72, 187, 120, 0.1);
+            padding: 4px 10px;
+            border-radius: 16px;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .status-unavailable {
+            color: var(--error);
+            font-weight: 600;
+            background-color: rgba(229, 62, 62, 0.1);
+            padding: 4px 10px;
+            border-radius: 16px;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+            th, td {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Отчёт о статусах ссылок</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>URL</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.URL}}</td>
+                <td>
+                    {{if eq .Status "available"}}
+                        <span class="status-available">available</span>
+                    {{else}}
+                        <span class="status-unavailable">not available</span>
+                    {{end}}
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        &copy; 2025 Link Status Checker | Сгенерировано автоматически
+    </div>
+</body>
+</html>

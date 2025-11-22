@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Status Checker</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --light: #f7f9fc;
+            --dark: #2d3748;
+            --success: #48bb78;
+            --warning: #f6ad55;
+            --error: #e53e3e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f7ff, #e6f2ff);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 8px;
+            margin: 30px 0 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        code {
+            background-color: rgba(74, 111, 165, 0.1);
+            color: var(--secondary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            border: 1px solid #d0e1ff;
+        }
+
+        pre {
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-available {
+            background-color: rgba(72, 187, 120, 0.15);
+            color: var(--success);
+        }
+
+        .badge-unavailable {
+            background-color: rgba(229, 62, 62, 0.15);
+            color: var(--error);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            pre {
+                padding: 15px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🔗 Link Status Checker</h1>
+    <p>Простой API для проверки доступности веб-сайтов и генерации отчётов.</p>
+
+    <h2>1. Проверить ссылки</h2>
+    <p>Отправь POST-запрос на <code>/check</code> с массивом URL:</p>
+    <pre>{
+  "links": ["https://google.com", "https://github.com", "https://nonexistent-site-12345.com"]
+}</pre>
+
+    <p>Ответ будет содержать статусы и ID задачи:</p>
+    <pre>{
+  "links": {
+    "https://google.com": "available",
+    "https://nonexistent-site-12345.com": "not available"
+  },
+  "links_num": 0
+}</pre>
+
+    <h2>2. Получить отчёт</h2>
+    <p>Отправь POST-запрос на <code>/report</code> с ID задач:</p>
+    <pre>{
+  "links_list": [0, 1, 2]
+}</pre>
+
+    <p>В ответ придет красивый HTML-отчёт — просто открой его в браузере.</p>
+
+    <h2>💡 Примеры запросов</h2>
+    <ul>
+        <li><a role="button" tabindex="0" onclick="copyToClipboard('curl -X POST http://localhost:8080/check -H &quot;Content-Type: application/json&quot; -d &quot;{\\&quot;links\\&quot;: [\\&quot;https://google.com\\&quot;]}&quot;')">📋 Скопировать: проверить google.com</a></li>
+        <li><a role="button" tabindex="0" onclick="copyToClipboard('curl -X POST http://localhost:8080/report -H &quot;Content-Type: application/json&quot; -d &quot;{\\&quot;links_list\\&quot;: [0]}&quot;')">📋 Скопировать: получить отчёт по задаче 0</a></li>
+    </ul>
+
+    <div style="margin-top: 30px; padding: 15px; background: rgba(74, 111, 165, 0.08); border-radius: 10px; border: 1px solid #d0e1ff;">
+        <p><strong>Совет:</strong> Кликни по ссылкам выше — они скопируют команды в буфер обмена.</p>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Link Status Checker | Построен на Go
+    </div>
+
+    <a href="http://localhost:8080/report-ui?links_num=1" target="_blank">
+    <button style="padding: 12px 24px; font-size: 16px; background: #4a6fa5; color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 20px;">
+        📊 Открыть последний отчёт в браузере
+    </button>
+    </a>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Команда скопирована в буфер!');
+            }).catch(err => {
+                console.error('Ошибка при копировании: ', err);
+                // Резервный способ для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Команда скопирована (через резервный метод).');
+            });
+        }
+
+        // Добавляем обработчики клавиатуры для доступности
+        document.querySelectorAll('a[role="button"]').forEach(el => {
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
